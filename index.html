@@ -494,6 +494,17 @@
   .modal-note.is-error{ color:#B4432E; }
   .modal-success{ padding:20px 0 6px; }
   .modal-success p{ margin:0 0 8px; font-size:16px; font-weight:700; color:var(--ink); }
+  .consent{ display:flex; gap:10px; align-items:flex-start; margin:4px 0 14px; font-size:13px; color:var(--ink-soft); line-height:1.55; cursor:pointer; }
+  .consent input{ margin-top:3px; width:16px; height:16px; flex:none; accent-color:var(--navy); }
+  .link-btn{ border:none; background:none; padding:0; font:inherit; color:var(--navy); text-decoration:underline; cursor:pointer; }
+  .privacy-overlay{ z-index:110; }
+  .privacy-dialog{ max-width:640px; }
+  .privacy-dialog::before{ content:"PRIVACY"; }
+  .privacy-body{ font-size:14px; line-height:1.75; color:var(--ink-soft); margin-top:16px; }
+  .privacy-body h4{ font-size:14.5px; font-weight:800; color:var(--ink); margin:22px 0 6px; }
+  .privacy-body p{ margin:0 0 8px; }
+  .privacy-body ul{ margin:0 0 8px; padding-left:20px; }
+  .privacy-link{ color:inherit; text-decoration:underline; }
 </style>
 </head>
 <body>
@@ -856,7 +867,7 @@
     <span>올리브영 내재화 · 그로스 · 컨설팅</span>
   </div>
 </footer>
-<div class="copyright">© 2026 THENODIX. All rights reserved.</div>
+<div class="copyright"><a href="#" class="js-privacy-open privacy-link">개인정보 처리방침</a><br>© 2026 THENODIX. All rights reserved.</div>
 
 <div class="modal-overlay" id="contactModal" aria-hidden="true">
   <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
@@ -941,12 +952,65 @@
         <label for="cf-message">문의 내용</label>
         <textarea id="cf-message" name="message" placeholder="현재 상황과 궁금하신 점을 적어주세요." required></textarea>
       </div>
+      <label class="consent">
+        <input type="checkbox" id="cf-consent" name="개인정보_수집이용_동의" value="동의" required>
+        <span>[필수] 문의 응대를 위한 개인정보 수집·이용에 동의합니다. <button type="button" class="link-btn js-privacy-open">자세히 보기</button></span>
+      </label>
       <button type="submit" class="modal-submit" id="modalSubmitBtn">문의 보내기</button>
       <p class="modal-note" id="modalNote">보내기를 누르면 바로 jihee.lab@thenodix.com으로 전달됩니다. 이메일 앱을 여실 필요 없어요.</p>
     </form>
     <div class="modal-success" id="modalSuccess" hidden>
       <p>문의가 정상적으로 접수됐어요.</p>
       <p style="color:var(--ink-soft); font-weight:400; font-size:14px;">회신 소요기간은 문의 후 약 1주 이내입니다. 감사합니다.</p>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal-overlay privacy-overlay" id="privacyModal" aria-hidden="true">
+  <div class="modal-dialog privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <button type="button" class="modal-close" id="privacyClose" aria-label="닫기">&times;</button>
+    <h3 class="modal-title" id="privacyTitle">개인정보 처리방침</h3>
+    <div class="privacy-body">
+      <p>THENODIX(이하 "더노딕스")는 상담 문의를 접수하고 응대하기 위해 필요한 최소한의 개인정보만 처리하며, 「개인정보 보호법」 등 관련 법령을 준수합니다.</p>
+
+      <h4>1. 처리 목적</h4>
+      <p>서비스 상담 문의 접수, 문의 내용 확인, 회신 및 상담 일정 안내.</p>
+
+      <h4>2. 처리하는 개인정보 항목</h4>
+      <p>회사명·부서, 담당자 이름·직책, 연락처, 이메일, 관심 서비스, 올리브영 입점 시점, 밴더사·마케팅 대행사 운영 여부, 팀 인원, 월평균 매출액(최근 3개월 sell-out), 회사 웹사이트, 문의 내용.</p>
+
+      <h4>3. 보유 및 이용 기간</h4>
+      <p>문의 응대가 끝난 날부터 1년간 보유한 뒤 지체 없이 파기합니다. 관련 법령에 따라 보관이 필요한 경우에는 해당 기간 동안 보관합니다.</p>
+
+      <h4>4. 개인정보의 처리 위탁 및 국외 이전</h4>
+      <p>문의 양식 전송과 이메일 전달을 위해 아래 외부 서비스를 이용합니다.</p>
+      <ul>
+        <li>수탁자: Formspree, Inc.</li>
+        <li>이전 국가: 미국</li>
+        <li>이전 항목: 위 2항의 문의 양식 입력 정보</li>
+        <li>이전 시기 및 방법: 문의를 보낼 때 정보통신망을 통해 전송</li>
+        <li>이용 목적: 문의 내용의 접수 및 이메일 전달</li>
+      </ul>
+      <p>국외 이전에 동의하지 않으실 수 있으며, 이 경우 jihee.lab@thenodix.com으로 직접 문의해 주세요.</p>
+
+      <h4>5. 동의 거부 권리 및 불이익</h4>
+      <p>개인정보 수집·이용에 동의하지 않을 권리가 있습니다. 다만 동의하지 않으면 문의 양식을 통한 상담 접수가 제한됩니다.</p>
+
+      <h4>6. 정보주체의 권리</h4>
+      <p>언제든지 본인의 개인정보에 대한 열람, 정정, 삭제, 처리정지를 요청할 수 있으며, 아래 책임자에게 이메일로 요청해 주세요.</p>
+
+      <h4>7. 안전성 확보 조치</h4>
+      <p>접수된 문의는 담당자만 열람하며, 접근 권한 관리와 계정 보안을 통해 보호합니다.</p>
+
+      <h4>8. 자동 수집 장치</h4>
+      <p>본 사이트는 쿠키나 방문자 분석 도구를 사용하지 않습니다. 사용하게 될 경우 이 방침에 먼저 반영합니다.</p>
+
+      <h4>9. 개인정보 보호책임자</h4>
+      <p>성명: 박지희 / 직책: 대표 / 이메일: jihee.lab@thenodix.com</p>
+
+      <h4>10. 시행일</h4>
+      <p>이 방침은 2026년 12월 15일부터 적용됩니다.</p>
     </div>
   </div>
 </div>
@@ -1032,8 +1096,28 @@
   modalClose.addEventListener('click', closeModal);
   modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+    if (e.key === 'Escape'){
+      if (privacyModal && privacyModal.classList.contains('is-open')) closePrivacy();
+      else if (modal.classList.contains('is-open')) closeModal();
+    }
   });
+
+  // Privacy policy modal
+  var privacyModal = document.getElementById('privacyModal');
+  function openPrivacy(e){
+    if (e) e.preventDefault();
+    privacyModal.classList.add('is-open');
+    privacyModal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePrivacy(){
+    privacyModal.classList.remove('is-open');
+    privacyModal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = modal.classList.contains('is-open') ? 'hidden' : '';
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.js-privacy-open')).forEach(function(el){ el.addEventListener('click', openPrivacy); });
+  document.getElementById('privacyClose').addEventListener('click', closePrivacy);
+  privacyModal.addEventListener('click', function(e){ if (e.target === privacyModal) closePrivacy(); });
 
   var modalSubmitBtn = document.getElementById('modalSubmitBtn');
   var modalNote = document.getElementById('modalNote');
